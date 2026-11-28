@@ -1,0 +1,43 @@
+.admin-dashboard h1 {
+    margin-bottom: 8px;
+    color: #222222;
+}
+
+.admin-dashboard > p {
+    color: #777777;
+}
+
+.admin-dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit, minmax(220px, 1fr)
+    );
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.admin-dashboard-card {
+    padding: 24px;
+    background: #ffffff;
+    border: 1px solid #eeeeee;
+    border-radius: 12px;
+    color: #222222;
+    text-decoration: none;
+    transition: 0.2s ease;
+}
+
+.admin-dashboard-card svg {
+    color: #e6a700;
+}
+
+.admin-dashboard-card p {
+    font-size: 14px;
+    line-height: 1.5;
+    color: #777777;
+}
+
+.admin-dashboard-card:hover {
+    transform: translateY(-4px);
+    border-color: #ffc107;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+}

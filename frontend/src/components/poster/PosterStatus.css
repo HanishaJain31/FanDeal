@@ -1,0 +1,24 @@
+.fd-poster-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.fd-poster-status.pending {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.fd-poster-status.approved {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.fd-poster-status.rejected {
+    background: #fee2e2;
+    color: #dc2626;
+}

@@ -1,0 +1,105 @@
+.fd-confirm-dialog {
+    width: min(420px, calc(100% - 32px));
+    max-width: none;
+    max-height: calc(100vh - 32px);
+    padding: 0;
+    border: none;
+    border-radius: 16px;
+    background: #ffffff;
+    color: #222222;
+    box-shadow: 0 18px 60px #00000033;
+    font-family: Arial, sans-serif;
+}
+
+.fd-confirm-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(2px);
+}
+
+.fd-confirm-content {
+    padding: 28px;
+    text-align: center;
+
+    --fd-confirm-color: #dc2626;
+    --fd-confirm-soft: #fee2e2;
+    --fd-confirm-text: #ffffff;
+}
+
+.fd-confirm-content.success {
+    --fd-confirm-color: #15803d;
+    --fd-confirm-soft: #dcfce7;
+}
+
+.fd-confirm-content.primary {
+    --fd-confirm-color: #ffbf00;
+    --fd-confirm-soft: #fff3cd;
+    --fd-confirm-text: #222222;
+}
+
+.fd-confirm-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--fd-confirm-soft);
+    color: var(--fd-confirm-color);
+    display: grid;
+    place-items: center;
+    margin: 0 auto 16px;
+}
+
+.fd-confirm-content.primary .fd-confirm-icon {
+    color: #946200;
+}
+
+.fd-confirm-content h2 {
+    margin: 0 0 12px;
+    font-size: 22px;
+}
+
+.fd-confirm-content p {
+    margin: 0;
+    color: #666666;
+    font-size: 14px;
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+}
+
+.fd-confirm-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.fd-confirm-actions button {
+    padding: 12px 8px;
+    border: none;
+    border-radius: 8px;
+    font: 600 14px Arial, sans-serif;
+    cursor: pointer;
+}
+
+.fd-confirm-cancel {
+    background: #f3f4f6;
+    color: #333333;
+}
+
+.fd-confirm-accept {
+    background: var(--fd-confirm-color);
+    color: var(--fd-confirm-text);
+}
+
+.fd-confirm-actions button:hover {
+    filter: brightness(0.96);
+}
+
+.fd-confirm-actions button:focus-visible {
+    outline: 2px solid #333333;
+    outline-offset: 3px;
+}
+
+@media (max-width: 420px) {
+    .fd-confirm-content {
+        padding: 20px;
+    }
+}

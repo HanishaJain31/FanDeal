@@ -1,0 +1,90 @@
+.fd-navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 18px 32px;
+    background: #ffffff;
+    border-bottom: 1px solid #eeeeee;
+    font-family: Arial, sans-serif;
+}
+
+.fd-navbar-logo {
+    display: inline-flex;
+    align-items: center;
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -0.8px;
+    text-decoration: none;
+}
+
+.fd-logo-fan {
+    color: #ffbf00;
+}
+
+.fd-logo-deal {
+    color: #111111;
+}
+
+.fd-navbar-links {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.fd-navbar-links a {
+    color: #555555;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 8px 0;
+}
+
+.fd-navbar-links a:hover,
+.fd-navbar-links a.active {
+    color: #b88600;
+    border-bottom: 2px solid #ffc107;
+}
+
+.fd-navbar-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #333333;
+    font-size: 14px;
+}
+
+.fd-navbar-logout {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 8px;
+    background: #fff0f0;
+    color: #dc2626;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.fd-navbar-logout:hover {
+    background: #ffe0e0;
+}
+
+@media (max-width: 768px) {
+    .fd-navbar {
+        flex-wrap: wrap;
+        padding: 16px;
+    }
+
+    .fd-navbar-links {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .fd-navbar-profile span {
+        display: none;
+    }
+}

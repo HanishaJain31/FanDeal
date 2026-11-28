@@ -1,0 +1,12 @@
+.admin-layout {
+    min-height: 100vh;
+    background: #f8f9fa;
+    font-family: Arial, sans-serif;
+    color: #222222;
+}
+
+.admin-layout-content {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 24px;
+}

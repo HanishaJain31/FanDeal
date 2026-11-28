@@ -1,0 +1,241 @@
+.fd-builder {
+    width: 100%;
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 0 0 24px;
+    box-sizing: border-box;
+}
+
+
+/* Page Heading */
+
+.fd-builder h1 {
+    margin: 0 0 18px;
+    font-size: 28px;
+    font-weight: 700;
+    text-align: center;
+    color: #222222;
+}
+
+
+/* Landscape Poster */
+
+.fd-builder-preview {
+    position: relative;
+    width: 100%;
+    border-radius: 14px;
+}
+
+.fd-builder-preview .fd-poster-canvas {
+    width: 100%;
+    max-width: none;
+    aspect-ratio: 2 / 1;
+    border-radius: 14px;
+    box-shadow: none;
+}
+
+.fd-builder-preview.dragging {
+    outline: 2px dashed #ffbf00;
+    outline-offset: 4px;
+}
+
+
+/* Product Tray */
+
+.fd-builder-tray {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 24px;
+    margin: 24px 0;
+}
+
+
+/* Circular Product Images */
+
+.fd-builder-tray-item {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 100px;
+    height: 100px;
+    padding: 12px;
+
+    background: #ffffff;
+    border: 1px solid #eeeeee;
+    border-radius: 50%;
+
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+    box-sizing: border-box;
+}
+
+.fd-builder-tray-item:hover {
+    border-color: #ffbf00;
+}
+
+.fd-builder-tray-item:active {
+    cursor: grabbing;
+}
+
+.fd-builder-tray-item:focus-visible {
+    outline: 2px solid #ffbf00;
+    outline-offset: 3px;
+}
+
+.fd-builder-tray-item.placed {
+    border-color: #ffbf00;
+}
+
+.fd-builder-tray-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+
+/* Placed Product Checkmark */
+
+.fd-builder-placed-check {
+    position: absolute;
+    top: 0;
+    right: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 22px;
+    height: 22px;
+
+    border-radius: 50%;
+    background: #ffbf00;
+    color: #ffffff;
+}
+
+
+/* Floating Product During Drag */
+
+.fd-builder-drag-preview {
+    position: fixed;
+    z-index: 9999;
+
+    width: 100px;
+    height: 100px;
+    padding: 10px;
+
+    background: #ffffff;
+    border-radius: 50%;
+
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    box-sizing: border-box;
+}
+
+.fd-builder-drag-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+
+/* Submit Button */
+
+.fd-builder-submit {
+    width: 100%;
+    padding: 15px 20px;
+
+    background: #ffbf00;
+    color: #222222;
+
+    border: none;
+    border-radius: 8px;
+
+    font-size: 16px;
+    font-weight: 700;
+
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.fd-builder-submit:hover {
+    background: #e6ac00;
+}
+
+.fd-builder-submit:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.fd-builder-tray-item:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+
+/* Instructions */
+
+.fd-builder-hint {
+    margin: 12px 0 0;
+    font-size: 13px;
+    color: #777777;
+    text-align: center;
+}
+
+
+/* Loading and Error */
+
+.fd-builder-message {
+    padding: 50px 20px;
+    text-align: center;
+    color: #777777;
+}
+
+.fd-builder-message button {
+    padding: 10px 20px;
+    background: #ffbf00;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+
+/* Mobile Responsive */
+
+@media (max-width: 600px) {
+
+    .fd-builder h1 {
+        font-size: 23px;
+        margin-bottom: 16px;
+    }
+
+    .fd-builder-tray {
+        gap: 16px;
+        margin: 18px 0;
+    }
+
+    .fd-builder-tray-item {
+        width: 78px;
+        height: 78px;
+        padding: 8px;
+    }
+
+    .fd-builder-submit {
+        font-size: 14px;
+        padding: 13px;
+    }
+
+    .fd-builder-preview .fd-poster-canvas {
+        border-radius: 10px;
+    }
+
+}

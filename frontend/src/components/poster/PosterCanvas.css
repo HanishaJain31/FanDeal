@@ -1,0 +1,34 @@
+.fd-poster-canvas {
+    position: relative;
+    width: 100%;
+    max-width: 1000px;
+    aspect-ratio: 2 / 1;
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+    overflow: hidden;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px #00000020;
+    user-select: none;
+}
+
+.fd-poster-item {
+    position: absolute;
+    width: 26%;
+    height: 45%;
+    object-fit: contain;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+.fd-poster-item:active {
+    cursor: grabbing;
+    z-index: 5;
+}
+
+.fd-poster-item.locked {
+    cursor: default;
+    pointer-events: none;
+}

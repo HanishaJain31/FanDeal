@@ -1,0 +1,203 @@
+.product-list-page {
+    width: 100%;
+}
+
+.product-list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.product-list-header h1 {
+    margin: 0 0 8px;
+    color: #222;
+}
+
+.product-list-header p {
+    margin: 0;
+    color: #777;
+    font-size: 14px;
+}
+
+.product-list-add {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 18px;
+    background: #ffc107;
+    color: #222;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 14px;
+    text-decoration: none;
+}
+
+.product-list-add:hover {
+    background: #e6ac00;
+}
+
+.product-list-filters {
+    display: flex;
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+.product-list-search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 12px;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    flex: 1;
+    max-width: 350px;
+    color: #777;
+}
+
+.product-list-search input {
+    width: 100%;
+    padding: 12px 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 14px;
+}
+
+.product-list-filters select {
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background: #fff;
+    color: #333;
+    outline: none;
+}
+
+.product-list-count {
+    font-size: 13px;
+    color: #777;
+}
+
+.product-list-table-wrapper {
+    background: #fff;
+    border: 1px solid #eee;
+    border-radius: 12px;
+    overflow-x: auto;
+}
+
+.product-list-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+}
+
+.product-list-table th {
+    background: #fff8dc;
+    color: #333;
+    text-align: left;
+    font-size: 14px;
+    padding: 16px;
+}
+
+.product-list-table td {
+    padding: 14px 16px;
+    border-bottom: 1px solid #eee;
+    font-size: 14px;
+    color: #333;
+}
+
+.product-list-table tr:last-child td {
+    border-bottom: none;
+}
+
+.product-list-table tbody tr:hover {
+    background: #fafafa;
+}
+
+.product-list-image {
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+    border-radius: 8px;
+    background: #f8f9fa;
+}
+
+.product-list-category {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.product-list-category.burger {
+    background: #fff3cd;
+    color: #946200;
+}
+
+.product-list-category.side {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.product-list-category.drink {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.product-list-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.product-list-edit,
+.product-list-delete {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 9px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.product-list-edit {
+    background: #e0edff;
+    color: #2563eb;
+}
+
+.product-list-delete {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+.product-list-delete:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.product-list-empty {
+    background: #fff;
+    padding: 45px 20px;
+    text-align: center;
+    border: 1px solid #eee;
+    border-radius: 12px;
+    color: #777;
+}
+
+@media (max-width: 600px) {
+    .product-list-header {
+        flex-wrap: wrap;
+    }
+
+    .product-list-filters {
+        flex-direction: column;
+    }
+
+    .product-list-search {
+        max-width: none;
+    }
+}

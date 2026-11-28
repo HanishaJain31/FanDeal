@@ -1,0 +1,244 @@
+.my-poster-page {
+    width: 100%;
+    max-width: 750px;
+    margin: 0 auto;
+    padding: 10px 0 30px;
+    box-sizing: border-box;
+}
+
+
+/* Page Heading */
+
+.my-poster-page h1 {
+    margin: 0 0 24px;
+    text-align: center;
+    font-size: 30px;
+    font-weight: 700;
+    color: #222222;
+}
+
+
+/* Poster Preview */
+
+.my-poster-preview {
+    position: relative;
+    width: 100%;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.my-poster-preview .fd-poster-canvas {
+    width: 100%;
+    max-width: none;
+    aspect-ratio: 2 / 1;
+    border-radius: 12px;
+    box-shadow: none;
+}
+
+
+/* Status Badge */
+
+.my-poster-status {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    z-index: 10;
+
+    min-width: 75px;
+    padding: 10px 18px;
+
+    border-radius: 25px;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.my-poster-status.pending {
+    background: #ffbf00;
+    color: #222222;
+}
+
+.my-poster-status.approved {
+    background: #15803d;
+    color: #ffffff;
+}
+
+.my-poster-status.rejected {
+    background: #dc2626;
+    color: #ffffff;
+}
+
+
+/* Poster Actions */
+
+.my-poster-actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 22px;
+    margin-top: 28px;
+}
+
+.my-poster-edit,
+.my-poster-delete {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+
+    width: 230px;
+    padding: 14px 20px;
+
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+
+/* Locked Edit Button */
+
+.my-poster-edit {
+    background: #f1f1f3;
+    border: 1px solid #d9d9df;
+    color: #93939f;
+    cursor: not-allowed;
+}
+
+
+/* Delete Button */
+
+.my-poster-delete {
+    background: transparent;
+    border: 1px solid #dc2626;
+    color: #dc2626;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.my-poster-delete:hover {
+    background: #fee2e2;
+}
+
+.my-poster-delete:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+
+/* Refresh Status */
+
+.my-poster-refresh {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+
+    margin: 20px auto 0;
+    padding: 8px 12px;
+
+    background: transparent;
+    border: none;
+    color: #777777;
+
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.my-poster-refresh:hover {
+    color: #222222;
+}
+
+.my-poster-refresh:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+
+/* Empty State */
+
+.my-poster-empty {
+    max-width: 750px;
+    margin: 0 auto;
+    padding: 60px 20px;
+
+    background: #ffffff;
+    border: 1px solid #eeeeee;
+    border-radius: 12px;
+
+    text-align: center;
+}
+
+.my-poster-empty svg {
+    color: #e6a700;
+}
+
+.my-poster-empty h2 {
+    color: #222222;
+    margin: 20px 0 12px;
+}
+
+.my-poster-empty p {
+    color: #777777;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.my-poster-create {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    margin-top: 15px;
+    padding: 13px 24px;
+
+    background: #ffbf00;
+    border: none;
+    border-radius: 8px;
+    color: #222222;
+
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.my-poster-create:hover {
+    background: #e6ac00;
+}
+
+
+/* Responsive Design */
+
+@media (max-width: 600px) {
+
+    .my-poster-page h1 {
+        font-size: 24px;
+        margin-bottom: 20px;
+    }
+
+    .my-poster-status {
+        top: 8px;
+        right: 8px;
+        min-width: 55px;
+        padding: 7px 12px;
+        font-size: 11px;
+    }
+
+    .my-poster-actions {
+        gap: 12px;
+        margin-top: 20px;
+    }
+
+    .my-poster-edit,
+    .my-poster-delete {
+        flex: 1;
+        width: auto;
+        padding: 12px 8px;
+        font-size: 12px;
+    }
+
+    .my-poster-preview {
+        border-radius: 8px;
+    }
+}

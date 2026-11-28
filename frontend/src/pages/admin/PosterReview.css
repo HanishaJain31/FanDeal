@@ -1,0 +1,319 @@
+.poster-review-page {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 10px 0;
+}
+
+.poster-review-page h1 {
+    font-size: 24px;
+    font-weight: 700;
+    color: #222222;
+    margin: 0 0 24px;
+}
+
+
+/* Poster List */
+
+.poster-review-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+
+/* Individual Poster Row */
+
+.poster-review-row {
+    display: grid;
+    grid-template-columns: 150px minmax(0, 1fr) 130px 240px;
+    align-items: center;
+    gap: 24px;
+    padding: 12px 20px;
+    background: #ffffff;
+    border: 1px solid #eeeeee;
+    border-radius: 10px;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.05);
+    transition: box-shadow 0.2s ease;
+}
+
+.poster-review-row:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.09);
+}
+
+
+/* Poster Thumbnail */
+
+.poster-review-thumbnail {
+    position: relative;
+    width: 150px;
+}
+
+.poster-review-thumbnail .fd-poster-canvas {
+    width: 100%;
+    border-radius: 6px;
+    box-shadow: none;
+}
+
+.poster-review-preview-button {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.poster-review-preview-button:hover {
+    background: rgba(0, 0, 0, 0.06);
+}
+
+.poster-review-preview-button:focus-visible {
+    outline: 2px solid #e6a700;
+    outline-offset: 3px;
+}
+
+
+/* User Email */
+
+.poster-review-email {
+    font-size: 14px;
+    font-weight: 500;
+    color: #222222;
+    overflow-wrap: anywhere;
+}
+
+
+/* Poster Status */
+
+.poster-review-status {
+    display: flex;
+    align-items: center;
+}
+
+.poster-review-row .fd-poster-status {
+    border-radius: 6px;
+    padding: 8px 16px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.poster-review-row .fd-poster-status svg {
+    display: none;
+}
+
+.poster-review-row .fd-poster-status.pending {
+    background: #ffedb3;
+    color: #856404;
+}
+
+.poster-review-row .fd-poster-status.approved {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.poster-review-row .fd-poster-status.rejected {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+
+/* Approve and Reject Buttons */
+
+.poster-review-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 14px;
+}
+
+.poster-review-approve,
+.poster-review-reject {
+    min-width: 105px;
+    padding: 11px 16px;
+    border: none;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #ffffff;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.poster-review-approve {
+    background: #1e7354;
+}
+
+.poster-review-approve:hover {
+    background: #165c42;
+}
+
+.poster-review-reject {
+    background: #c42618;
+}
+
+.poster-review-reject:hover {
+    background: #a91e12;
+}
+
+.poster-review-page button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+
+/* Empty and Error States */
+
+.poster-review-empty {
+    padding: 50px 20px;
+    background: #ffffff;
+    border: 1px solid #eeeeee;
+    border-radius: 10px;
+    text-align: center;
+    color: #777777;
+}
+
+.poster-review-error {
+    padding: 12px;
+    background: #fee2e2;
+    color: #b91c1c;
+    border-radius: 6px;
+}
+
+.poster-review-retry {
+    padding: 10px 24px;
+    background: #ffc107;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+
+/* Poster Preview Modal */
+
+.poster-review-dialog {
+    width: min(900px, calc(100% - 32px));
+    max-width: none;
+    max-height: 90vh;
+    border: none;
+    padding: 0;
+    border-radius: 14px;
+    background: #ffffff;
+    color: #222222;
+    overflow-y: auto;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+}
+
+.poster-review-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(3px);
+}
+
+.poster-review-modal {
+    padding: 24px;
+}
+
+.poster-review-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.poster-review-modal-header h2 {
+    margin: 0 0 8px;
+    font-size: 22px;
+}
+
+.poster-review-modal-header p {
+    margin: 0;
+    color: #777777;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.poster-review-modal-status {
+    margin-bottom: 16px;
+}
+
+.poster-review-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+    background: #f3f4f6;
+    color: #333333;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.poster-review-close:hover {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+
+/* Tablet Responsive */
+
+@media (max-width: 950px) {
+
+    .poster-review-row {
+        grid-template-columns: 120px minmax(0, 1fr) 100px 200px;
+        gap: 14px;
+        padding: 12px;
+    }
+
+    .poster-review-thumbnail {
+        width: 120px;
+    }
+
+    .poster-review-actions {
+        gap: 8px;
+    }
+
+    .poster-review-approve,
+    .poster-review-reject {
+        min-width: 90px;
+        padding: 10px 12px;
+    }
+}
+
+
+/* Mobile Responsive */
+
+@media (max-width: 700px) {
+
+    .poster-review-row {
+        grid-template-columns: 100px minmax(0, 1fr);
+        gap: 14px;
+        padding: 14px;
+    }
+
+    .poster-review-thumbnail {
+        width: 100px;
+    }
+
+    .poster-review-actions {
+        justify-content: flex-end;
+        flex-wrap: wrap;
+    }
+
+    .poster-review-approve,
+    .poster-review-reject {
+        min-width: 75px;
+        padding: 9px 12px;
+        font-size: 12px;
+    }
+
+    .poster-review-page h1 {
+        font-size: 20px;
+    }
+
+    .poster-review-modal {
+        padding: 16px;
+    }
+}
