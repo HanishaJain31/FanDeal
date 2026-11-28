@@ -1,10 +1,8 @@
 const posterService = require("../services/posterService");
 
-
 // Create Poster
 const createPoster = async (req, res, next) => {
     try {
-
         const poster = await posterService.createPoster(
             req.userId,
             req.body
@@ -26,7 +24,6 @@ const createPoster = async (req, res, next) => {
 // Get Current User's Poster
 const getMyPoster = async (req, res, next) => {
     try {
-
         const poster = await posterService.getMyPoster(
             req.userId
         );
@@ -39,17 +36,14 @@ const getMyPoster = async (req, res, next) => {
                 : "No poster submitted yet",
             poster
         });
-
     } catch (error) {
         next(error);
     }
 };
 
-
 // Soft Delete Current User's Poster
 const deleteMyPoster = async (req, res, next) => {
     try {
-
         await posterService.deleteMyPoster(
             req.userId
         );
@@ -64,7 +58,6 @@ const deleteMyPoster = async (req, res, next) => {
         next(error);
     }
 };
-
 
 // Get All Active Posters - Admin
 const getAllPosters = async (req, res, next) => {

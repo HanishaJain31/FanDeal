@@ -1,6 +1,5 @@
 const Joi = require("joi");
 
-
 // Common Product Name Validation
 const nameValidation = Joi.string()
     .trim()
@@ -13,7 +12,6 @@ const nameValidation = Joi.string()
         "any.required": "Product name is required"
     });
 
-
 // Common Category Validation
 const categoryValidation = Joi.string()
     .valid("Burger", "Side", "Drink")
@@ -21,7 +19,6 @@ const categoryValidation = Joi.string()
         "any.only": "Category must be Burger, Side or Drink",
         "any.required": "Category is required"
     });
-
 
 // Common Price Validation
 const priceValidation = Joi.number()
@@ -32,30 +29,19 @@ const priceValidation = Joi.number()
         "any.required": "Price is required"
     });
 
-
 // Create Product Validation
 const createProductSchema = Joi.object({
-
     name: nameValidation.required(),
-
     category: categoryValidation.required(),
-
     price: priceValidation.required()
-
 }).required();
-
 
 // Update Product Validation
 const updateProductSchema = Joi.object({
-
     name: nameValidation.optional(),
-
     category: categoryValidation.optional(),
-
     price: priceValidation.optional()
-
 }).required();
-
 
 module.exports = {
     createProductSchema,

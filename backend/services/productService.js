@@ -135,7 +135,6 @@ const validateProductId = (productId) => {
 
 };
 
-
 // Check Duplicate Active Product
 const checkDuplicateProduct = async (
     name,
@@ -148,14 +147,10 @@ const checkDuplicateProduct = async (
         category,
         is_soft_deleted: false
     };
-
-    // Exclude current product during update
     if (excludeProductId) {
-
         filter._id = {
             $ne: excludeProductId
         };
-
     }
 
     const existingProduct = await Product.findOne(
@@ -166,13 +161,10 @@ const checkDuplicateProduct = async (
     });
 
     if (existingProduct) {
-
         throw new ConflictException(
             "Product already exists"
         );
-
     }
-
 };
 
 
@@ -186,29 +178,18 @@ const isProductUsedInPoster = async (productId) => {
 
 };
 
-
-// ========================================
-// CREATE PRODUCT
-// ========================================
-
-
+//Create Product
 const createProduct = async (data, file, adminId) => {
-
     const { name, category, price } = data;
-
-    // Check duplicate active product
     await checkDuplicateProduct(
         name,
         category
     );
 
-    // Validate required image
     if (!file) {
-
         throw new BadRequestException(
             "Product image is required"
         );
-
     }
 
     // Save uploaded image
@@ -258,31 +239,20 @@ const createProduct = async (data, file, adminId) => {
 
 };
 
-
-// ========================================
-// GET ALL ACTIVE PRODUCTS
-// ========================================
-
-
+//Get All Active Products
 const getAllProducts = async (includeAudit = false) => {
-
     const query = Product.find({
         is_soft_deleted: false
     }).sort({
         createdAt: -1
     });
 
-    // Hide internal audit IDs from regular users
     if (!includeAudit) {
-
         query.select("-createdBy -updatedBy");
-
     }
 
     const products = await query;
-
     return products;
-
 };
 
 

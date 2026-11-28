@@ -1,4 +1,3 @@
-// Base Exception
 class AppException extends Error {
     constructor(message, statusCode, errorCode) {
         super(message);
@@ -11,14 +10,12 @@ class AppException extends Error {
     }
 }
 
-
 // 400 - Bad Request
 class BadRequestException extends AppException {
     constructor(message = "Bad request") {
         super(message, 400, "BAD_REQUEST");
     }
 }
-
 
 // 400 - Invalid Input
 class InvalidException extends AppException {
@@ -27,14 +24,12 @@ class InvalidException extends AppException {
     }
 }
 
-
 // 401 - Unauthorized
 class UnauthorizedException extends AppException {
     constructor(message = "Unauthorized access") {
         super(message, 401, "UNAUTHORIZED");
     }
 }
-
 
 // 403 - Forbidden
 class ForbiddenException extends AppException {
@@ -43,14 +38,12 @@ class ForbiddenException extends AppException {
     }
 }
 
-
 // 404 - Not Found
 class NotFoundException extends AppException {
     constructor(message = "Resource not found") {
         super(message, 404, "NOT_FOUND");
     }
 }
-
 
 // 409 - Conflict
 class ConflictException extends AppException {
@@ -59,7 +52,6 @@ class ConflictException extends AppException {
     }
 }
 
-
 // 500 - Internal Server Error
 class InternalServerException extends AppException {
     constructor(message = "Internal server error") {
@@ -67,8 +59,6 @@ class InternalServerException extends AppException {
     }
 }
 
-
-// Export all exceptions
 module.exports = {
     AppException,
     BadRequestException,

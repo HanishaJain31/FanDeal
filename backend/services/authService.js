@@ -23,10 +23,8 @@ const formatUser = (user) => {
 
 // Register User
 const registerUser = async (data) => {
-
     const { name, email, password } = data;
 
-    // Check active user
     const existingUser = await User.findOne({
         email,
         is_soft_deleted: 0
@@ -38,14 +36,9 @@ const registerUser = async (data) => {
         );
     }
 
-    // Hash password
-    const hashedPassword = await bcrypt.hash(
-        password,
-        12
-    );
+    const hashedPassword = await bcrypt.hash(password, 12);
 
     try {
-
         const user = await User.create({
             name,
             email,
@@ -53,25 +46,20 @@ const registerUser = async (data) => {
             is_admin: 0,
             is_soft_deleted: 0
         });
-
         return formatUser(user);
 
     } catch (error) {
-
         if (error.code === 11000) {
             throw new ConflictException(
                 "Email already registered"
             );
         }
-
         throw error;
     }
 };
 
-
 // Login User
 const loginUser = async (data) => {
-
     const { email, password } = data;
 
     const user = await User.findOne({

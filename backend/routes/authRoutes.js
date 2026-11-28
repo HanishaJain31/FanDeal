@@ -19,7 +19,6 @@ const {
 
 const router = express.Router();
 
-
 // Register User
 router.post(
     "/register",
@@ -27,14 +26,12 @@ router.post(
     authController.registerUser
 );
 
-
 // Login User
 router.post(
     "/login",
     validateBody(loginSchema),
     authController.loginUser
 );
-
 
 // Get Current User
 router.get(

@@ -1,16 +1,13 @@
 const Joi = require("joi");
 
-
 // MongoDB ObjectId Validation
 const objectIdSchema = Joi.string()
     .hex()
     .length(24)
     .lowercase();
 
-
 // Individual Poster Item Validation
 const posterItemSchema = Joi.object({
-
     productId: objectIdSchema
         .required()
         .messages({
@@ -18,7 +15,6 @@ const posterItemSchema = Joi.object({
             "string.length": "Invalid product ID",
             "any.required": "Product ID is required"
         }),
-
     x: Joi.number()
         .strict()
         .min(0)
@@ -30,7 +26,6 @@ const posterItemSchema = Joi.object({
             "number.max": "X coordinate cannot exceed 100",
             "any.required": "X coordinate is required"
         }),
-
     y: Joi.number()
         .strict()
         .min(0)
@@ -45,10 +40,8 @@ const posterItemSchema = Joi.object({
 
 }).required();
 
-
 // Create Poster Validation
 const createPosterSchema = Joi.object({
-
     items: Joi.array()
         .items(posterItemSchema)
         .length(3)
@@ -63,10 +56,8 @@ const createPosterSchema = Joi.object({
 
 }).required();
 
-
 // Update Poster Status Validation
 const updatePosterStatusSchema = Joi.object({
-
     status: Joi.string()
         .valid("Approved", "Rejected")
         .required()
@@ -74,9 +65,7 @@ const updatePosterStatusSchema = Joi.object({
             "any.only": "Status must be Approved or Rejected",
             "any.required": "Status is required"
         })
-
 }).required();
-
 
 module.exports = {
     createPosterSchema,

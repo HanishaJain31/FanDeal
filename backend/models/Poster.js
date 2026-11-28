@@ -30,8 +30,7 @@ const posterSchema = new mongoose.Schema(
         userId: {
             type: String,
             ref: "User",
-            required: true,
-            unique: true
+            required: true
         },
         items: {
             type: [itemSchema],
@@ -59,6 +58,19 @@ const posterSchema = new mongoose.Schema(
     },
     {
         timestamps: true
+    }
+);
+
+
+// Allow only one active poster per user
+posterSchema.index(
+    { userId: 1 },
+    {
+        unique: true,
+        partialFilterExpression: {
+            is_soft_deleted: false
+        },
+        name: "unique_active_poster"
     }
 );
 

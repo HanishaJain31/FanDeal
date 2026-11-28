@@ -3,9 +3,7 @@ const {
 } = require("../exceptions");
 
 const validateBody = (schema) => {
-
     return (req, res, next) => {
-
         const { error, value } = schema.validate(
             req.body,
             {
@@ -16,7 +14,6 @@ const validateBody = (schema) => {
         );
 
         if (error) {
-
             const message = error.details
                 .map(detail => detail.message)
                 .join(", ");
@@ -25,9 +22,7 @@ const validateBody = (schema) => {
                 new InvalidException(message)
             );
         }
-
         req.body = value;
-
         next();
     };
 };

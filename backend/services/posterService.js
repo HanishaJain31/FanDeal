@@ -9,13 +9,10 @@ const {
     ConflictException
 } = require("../exceptions");
 
-
 // Create Poster
 const createPoster = async (userId, data) => {
-
     const { items } = data;
 
-    // Check if user already has an active poster
     const existingPoster = await Poster.exists({
         userId,
         is_soft_deleted: 0
@@ -27,12 +24,10 @@ const createPoster = async (userId, data) => {
         );
     }
 
-    // Extract and normalize product IDs
     const productIds = items.map(
         item => item.productId.toLowerCase()
     );
 
-    // Prevent duplicate product IDs
     if (new Set(productIds).size !== 3) {
         throw new InvalidException(
             "Exactly three distinct products are required"
@@ -47,14 +42,12 @@ const createPoster = async (userId, data) => {
         is_soft_deleted: 0
     });
 
-    // Validate product existence
     if (products.length !== 3) {
         throw new NotFoundException(
             "One or more selected products are unavailable"
         );
     }
 
-    // Validate selected product categories
     const selectedCategories = products.map(
         product => product.category
     );
@@ -76,8 +69,6 @@ const createPoster = async (userId, data) => {
     }
 
     try {
-
-        // Create and lock poster
         const poster = await Poster.create({
             userId,
             items: items.map(item => ({
@@ -93,22 +84,17 @@ const createPoster = async (userId, data) => {
         return poster;
 
     } catch (error) {
-
-        // Prevent duplicate posters in concurrent requests
         if (error.code === 11000) {
             throw new ConflictException(
                 "You already have a submitted poster"
             );
         }
-
         throw error;
     }
 };
 
-
 // Get Current User's Poster
 const getMyPoster = async (userId) => {
-
     const poster = await Poster.findOne({
         userId,
         is_soft_deleted: 0
@@ -116,14 +102,11 @@ const getMyPoster = async (userId) => {
         "items.productId",
         "name category imageUrl price"
     );
-
     return poster;
 };
 
-
 // Soft Delete Current User's Poster
 const deleteMyPoster = async (userId) => {
-
     const poster = await Poster.findOneAndUpdate(
         {
             userId,
@@ -145,10 +128,8 @@ const deleteMyPoster = async (userId) => {
             "Poster not found"
         );
     }
-
     return poster;
 };
-
 
 // Get All Active Posters - Admin
 const getAllPosters = async () => {
@@ -182,11 +163,19 @@ const updatePosterStatus = async (posterId, status) => {
         );
     }
 
-    // Update only the poster status
+    // Validate requested status
+    if (!["Approved", "Rejected"].includes(status)) {
+        throw new InvalidException(
+            "Poster status must be Approved or Rejected"
+        );
+    }
+
+    // Update only active posters with Pending status
     const poster = await Poster.findOneAndUpdate(
         {
             _id: posterId,
-            is_soft_deleted: 0
+            is_soft_deleted: 0,
+            status: "Pending"
         },
         {
             $set: {
@@ -207,9 +196,25 @@ const updatePosterStatus = async (posterId, status) => {
             "name category imageUrl price"
         );
 
+    // Handle unsuccessful status update
     if (!poster) {
-        throw new NotFoundException(
-            "Poster not found"
+
+        // Check whether an active poster exists
+        const existingPoster = await Poster.findOne({
+            _id: posterId,
+            is_soft_deleted: 0
+        });
+
+        // Poster does not exist or has been deleted
+        if (!existingPoster) {
+            throw new NotFoundException(
+                "Poster not found"
+            );
+        }
+
+        // Poster has already been reviewed
+        throw new ConflictException(
+            `This poster has already been ${existingPoster.status.toLowerCase()}. Its status cannot be changed again.`
         );
     }
 

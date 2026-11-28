@@ -1,10 +1,8 @@
 const authService = require("../services/authService");
 
-
 // Register User
 const registerUser = async (req, res, next) => {
     try {
-
         const user = await authService.registerUser(req.body);
 
         return res.status(201).json({
@@ -19,11 +17,9 @@ const registerUser = async (req, res, next) => {
     }
 };
 
-
 // Login User
 const loginUser = async (req, res, next) => {
     try {
-
         const result = await authService.loginUser(req.body);
 
         return res.status(200).json({
@@ -39,11 +35,9 @@ const loginUser = async (req, res, next) => {
     }
 };
 
-
 // Get Current User
 const getCurrentUser = async (req, res, next) => {
     try {
-
         const user = await authService.getCurrentUser(
             req.userId
         );
@@ -59,7 +53,6 @@ const getCurrentUser = async (req, res, next) => {
         next(error);
     }
 };
-
 
 module.exports = {
     registerUser,

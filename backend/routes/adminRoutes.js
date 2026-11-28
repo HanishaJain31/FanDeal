@@ -1,68 +1,39 @@
 const express = require("express");
 
-
-// Controllers
 const productController = require(
     "../controllers/productController"
 );
-
 const posterController = require(
     "../controllers/posterController"
 );
 
 
-// Middleware
 const authMiddleware = require(
     "../middleware/authMiddleware"
 );
-
 const adminMiddleware = require(
     "../middleware/adminMiddleware"
 );
-
 const upload = require(
     "../middleware/uploadMiddleware"
 );
-
 const validateBody = require(
     "../middleware/validationMiddleware"
 );
 
-
-// Product Validations
 const {
     createProductSchema,
     updateProductSchema
 } = require("../validations/productValidation");
-
-
-// Poster Validations
 const {
     updatePosterStatusSchema
 } = require("../validations/posterValidation");
 
-
 const router = express.Router();
-
-
-// ========================================
-// ADMIN AUTHENTICATION AND AUTHORIZATION
-// ========================================
-
-
-// Verify JWT token
 router.use(authMiddleware);
-
-
-// Verify admin permission
 router.use(adminMiddleware);
 
-
-// ========================================
-// PRODUCT MANAGEMENT
-// ========================================
-
-
+//Product: 
 // Create Product
 router.post(
     "/products",
@@ -71,13 +42,11 @@ router.post(
     productController.createProduct
 );
 
-
 // Get All Active Products - Admin
 router.get(
     "/products",
     productController.getAdminProducts
 );
-
 
 // Update Product
 router.patch(
@@ -87,25 +56,18 @@ router.patch(
     productController.updateProduct
 );
 
-
 // Soft Delete Product
 router.delete(
     "/products/:id",
     productController.deleteProduct
 );
 
-
-// ========================================
-// POSTER MANAGEMENT
-// ========================================
-
-
+//Poster:
 // Get All Posters
 router.get(
     "/posters",
     posterController.getAllPosters
 );
-
 
 // Approve / Reject Poster
 router.patch(
@@ -113,6 +75,5 @@ router.patch(
     validateBody(updatePosterStatusSchema),
     posterController.updatePosterStatus
 );
-
 
 module.exports = router;

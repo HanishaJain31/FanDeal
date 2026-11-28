@@ -18,10 +18,7 @@ const {
 
 const router = express.Router();
 
-
-// All poster routes require authentication
 router.use(authMiddleware);
-
 
 // Create Poster
 router.post(
@@ -30,19 +27,16 @@ router.post(
     posterController.createPoster
 );
 
-
 // Get Current User's Poster
 router.get(
     "/me",
     posterController.getMyPoster
 );
 
-
 // Soft Delete Current User's Poster
 router.delete(
     "/me",
     posterController.deleteMyPoster
 );
-
 
 module.exports = router;

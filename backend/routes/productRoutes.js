@@ -5,10 +5,9 @@ const authMiddleware = require("../middleware/authMiddleware");
 
 const router = express.Router();
 
-// Protect all user product routes
 router.use(authMiddleware);
 
-// Get all active products
+// Get all products
 router.get("/", productController.getAllProducts);
 
 module.exports = router;
